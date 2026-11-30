@@ -97,44 +97,44 @@
                      title="Geser / putar logo 3D CargoTrace">
                     <div class="absolute inset-2 rounded-full bg-cyan-500/20 blur-xl pointer-events-none"></div>
                     <div id="login-3d-cube"
-                         class="relative w-14 h-14 sm:w-16 sm:h-16"
+                         class="relative w-12 h-12 sm:w-12 sm:h-12"
                          style="transform-style: preserve-3d; transform: rotateX(-24deg) rotateY(36deg);">
                         {{-- Front --}}
-                        <div class="absolute inset-0 rounded-lg border-2 border-cyan-300/85 shadow-[0_0_20px_rgba(0,194,255,0.35)]"
-                             style="transform: translateZ(30px); background: linear-gradient(135deg, #0284C7, #0369A1);"></div>
+                        <div class="absolute inset-0 rounded-[4px] border-2 border-cyan-300/85 shadow-[0_0_20px_rgba(0,194,255,0.35)]"
+                             style="transform: translateZ(24px); background: linear-gradient(135deg, #0284C7, #0369A1);"></div>
                         {{-- Back --}}
-                        <div class="absolute inset-0 rounded-lg border-2 border-cyan-400/70"
-                             style="transform: rotateY(180deg) translateZ(30px); background: linear-gradient(135deg, #0369A1, #075985);"></div>
+                        <div class="absolute inset-0 rounded-[4px] border-2 border-cyan-400/70"
+                             style="transform: rotateY(180deg) translateZ(24px); background: linear-gradient(135deg, #0369A1, #075985);"></div>
                         {{-- Right --}}
-                        <div class="absolute inset-0 rounded-lg border-2 border-sky-300/80"
-                             style="transform: rotateY(90deg) translateZ(30px); background: linear-gradient(135deg, #0EA5E9, #0284C7);"></div>
+                        <div class="absolute inset-0 rounded-[4px] border-2 border-sky-300/80"
+                             style="transform: rotateY(90deg) translateZ(24px); background: linear-gradient(135deg, #0EA5E9, #0284C7);"></div>
                         {{-- Left --}}
-                        <div class="absolute inset-0 rounded-lg border-2 border-sky-500/80"
-                             style="transform: rotateY(-90deg) translateZ(30px); background: linear-gradient(135deg, #0369A1, #0C4A6E);"></div>
+                        <div class="absolute inset-0 rounded-[4px] border-2 border-sky-500/80"
+                             style="transform: rotateY(-90deg) translateZ(24px); background: linear-gradient(135deg, #0369A1, #0C4A6E);"></div>
                         {{-- Top --}}
-                        <div class="absolute inset-0 rounded-lg border-2 border-cyan-200/90"
-                             style="transform: rotateX(90deg) translateZ(30px); background: linear-gradient(135deg, #38BDF8, #0284C7);"></div>
+                        <div class="absolute inset-0 rounded-[4px] border-2 border-cyan-200/90"
+                             style="transform: rotateX(90deg) translateZ(24px); background: linear-gradient(135deg, #38BDF8, #0284C7);"></div>
                         {{-- Bottom --}}
-                        <div class="absolute inset-0 rounded-lg border-2 border-cyan-600/80"
-                             style="transform: rotateX(-90deg) translateZ(30px); background: linear-gradient(135deg, #075985, #0A1938);"></div>
-                        {{-- 3D Half-Swoosh Orbital Ring (Thick & Glowing) + Twin Jets --}}
-                        <div class="absolute -inset-6 pointer-events-none"
-                             style="transform: rotateX(68deg) rotateY(-16deg) translateZ(4px); transform-style: preserve-3d;">
+                        <div class="absolute inset-0 rounded-[4px] border-2 border-cyan-600/80"
+                             style="transform: rotateX(-90deg) translateZ(24px); background: linear-gradient(135deg, #075985, #0A1938);"></div>
+                        {{-- 3D Half-Swoosh Orbital Ring (Clears all cube corners cleanly) --}}
+                        <div class="absolute -inset-8 pointer-events-none"
+                             style="transform: rotateX(68deg) rotateY(-18deg); transform-style: preserve-3d;">
                             <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg"
                                  class="w-full h-full drop-shadow-[0_0_12px_rgba(0,240,255,0.85)]">
                                 <defs>
-                                    <linearGradient id="login3dOrbit" x1="12" y1="88" x2="108" y2="28" gradientUnits="userSpaceOnUse">
+                                    <linearGradient id="login3dOrbit" x1="10" y1="88" x2="110" y2="28" gradientUnits="userSpaceOnUse">
                                         <stop offset="0%" stop-color="#00F0FF"/>
                                         <stop offset="65%" stop-color="#00A8E8"/>
                                         <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.15"/>
                                     </linearGradient>
                                 </defs>
-                                <path d="M 14,76 A 48,48 0 0 0 102,42"
+                                <path d="M 10,74 A 52,52 0 0 0 106,40"
                                       fill="none" stroke="url(#login3dOrbit)" stroke-width="8" stroke-linecap="round"/>
-                                <g transform="translate(96, 40) rotate(-38) scale(1.15)">
+                                <g transform="translate(99, 38) rotate(-38) scale(1.15)">
                                     <path d="M0,0 L12,-4 L10,0 L14,3 L10,3 L8,6 L6,6 L7,2 L2,2 Z" fill="#00F0FF" stroke="#FFFFFF" stroke-width="0.8"/>
                                 </g>
-                                <g transform="translate(105, 26) rotate(-38) scale(0.9)">
+                                <g transform="translate(108, 24) rotate(-38) scale(0.9)">
                                     <path d="M0,0 L12,-4 L10,0 L14,3 L10,3 L8,6 L6,6 L7,2 L2,2 Z" fill="#38BDF8" stroke="#FFFFFF" stroke-width="0.8"/>
                                 </g>
                             </svg>
