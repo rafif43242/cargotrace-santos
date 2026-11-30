@@ -90,53 +90,41 @@
             </a>
 
             <div class="flex items-center gap-4 sm:gap-5 mb-3 sm:mb-4">
-                {{-- Isometric 3D Cargo Box with Orbit & Airplanes (Official Logo Mockup) --}}
-                <div class="w-16 h-16 sm:w-20 sm:h-20 lg:w-22 lg:h-22 flex-shrink-0 drop-shadow-[0_0_25px_rgba(0,194,255,0.6)]">
-                    <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
-                        <defs>
-                            <linearGradient id="cubeTop" x1="60" y1="20" x2="60" y2="55" gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="#38BDF8"/>
-                                <stop offset="100%" stop-color="#0284C7"/>
-                            </linearGradient>
-                            <linearGradient id="cubeLeft" x1="25" y1="40" x2="60" y2="95" gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="#0369A1"/>
-                                <stop offset="100%" stop-color="#075985"/>
-                            </linearGradient>
-                            <linearGradient id="cubeRight" x1="60" y1="40" x2="95" y2="95" gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="#0284C7"/>
-                                <stop offset="100%" stop-color="#0369A1"/>
-                            </linearGradient>
-                            <linearGradient id="orbitGlow" x1="10" y1="85" x2="110" y2="35" gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="#00F0FF" stop-opacity="0.9"/>
-                                <stop offset="70%" stop-color="#00A8E8" stop-opacity="0.9"/>
-                                <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
-                            </linearGradient>
-                        </defs>
-
-                        <!-- Isometric 3D Cube -->
-                        <!-- Top Face -->
-                        <polygon points="60,24 88,40 60,56 32,40" fill="url(#cubeTop)" stroke="#38BDF8" stroke-width="2.5" stroke-linejoin="round"/>
-                        <!-- Left Face -->
-                        <polygon points="32,40 60,56 60,88 32,72" fill="url(#cubeLeft)" stroke="#0284C7" stroke-width="2.5" stroke-linejoin="round"/>
-                        <!-- Right Face -->
-                        <polygon points="60,56 88,40 88,72 60,88" fill="url(#cubeRight)" stroke="#38BDF8" stroke-width="2.5" stroke-linejoin="round"/>
-                        <!-- Internal Box Seams -->
-                        <line x1="60" y1="56" x2="60" y2="88" stroke="#38BDF8" stroke-width="2"/>
-
-                        <!-- Orbital Curved Swoosh Ring -->
-                        <path d="M 16,84 C 18,98 52,106 82,90 C 98,82 106,68 102,52 C 100,44 94,38 88,34" 
-                              fill="none" stroke="url(#orbitGlow)" stroke-width="4.5" stroke-linecap="round"/>
-
-                        <!-- Airplane 1 (Mid-flight on upper orbit) -->
-                        <g transform="translate(90, 48) rotate(-42)">
-                            <path d="M0,0 L12,-4 L10,0 L14,3 L10,3 L8,6 L6,6 L7,2 L2,2 Z" fill="#00F0FF" stroke="#FFFFFF" stroke-width="0.8"/>
-                        </g>
-
-                        <!-- Airplane 2 (Following jet) -->
-                        <g transform="translate(100, 36) rotate(-42) scale(0.85)">
-                            <path d="M0,0 L12,-4 L10,0 L14,3 L10,3 L8,6 L6,6 L7,2 L2,2 Z" fill="#38BDF8" stroke="#FFFFFF" stroke-width="0.8"/>
-                        </g>
-                    </svg>
+                {{-- Interactive 3D Draggable CargoTrace Cube & Orbit Logo --}}
+                <div id="login-3d-logo-stage"
+                     class="relative w-24 h-24 sm:w-28 sm:h-28 flex-shrink-0 flex items-center justify-center cursor-grab active:cursor-grabbing select-none"
+                     style="perspective: 650px; touch-action: none;"
+                     title="Geser / putar logo 3D CargoTrace">
+                    <div class="absolute inset-2 rounded-full bg-cyan-500/20 blur-xl pointer-events-none"></div>
+                    <div id="login-3d-cube"
+                         class="relative w-14 h-14 sm:w-16 sm:h-16"
+                         style="transform-style: preserve-3d; transform: rotateX(-24deg) rotateY(36deg);">
+                        {{-- Front --}}
+                        <div class="absolute inset-0 rounded-lg border-2 border-cyan-300/80 flex items-center justify-center shadow-[0_0_20px_rgba(0,194,255,0.35)]"
+                             style="transform: translateZ(30px); background: linear-gradient(135deg, #0284C7, #0369A1);">
+                            <div class="w-5 h-5 rounded border border-cyan-200/50 bg-cyan-400/15"></div>
+                        </div>
+                        {{-- Back --}}
+                        <div class="absolute inset-0 rounded-lg border-2 border-cyan-400/70"
+                             style="transform: rotateY(180deg) translateZ(30px); background: linear-gradient(135deg, #0369A1, #075985);"></div>
+                        {{-- Right --}}
+                        <div class="absolute inset-0 rounded-lg border-2 border-sky-300/80"
+                             style="transform: rotateY(90deg) translateZ(30px); background: linear-gradient(135deg, #0EA5E9, #0284C7);"></div>
+                        {{-- Left --}}
+                        <div class="absolute inset-0 rounded-lg border-2 border-sky-500/80"
+                             style="transform: rotateY(-90deg) translateZ(30px); background: linear-gradient(135deg, #0369A1, #0C4A6E);"></div>
+                        {{-- Top --}}
+                        <div class="absolute inset-0 rounded-lg border-2 border-cyan-200/90"
+                             style="transform: rotateX(90deg) translateZ(30px); background: linear-gradient(135deg, #38BDF8, #0284C7);"></div>
+                        {{-- Bottom --}}
+                        <div class="absolute inset-0 rounded-lg border-2 border-cyan-600/80"
+                             style="transform: rotateX(-90deg) translateZ(30px); background: linear-gradient(135deg, #075985, #0A1938);"></div>
+                        {{-- 3D Orbital Ring --}}
+                        <div class="absolute -inset-4 rounded-full border-[3px] border-cyan-300/80 pointer-events-none shadow-[0_0_16px_rgba(0,240,255,0.65)]"
+                             style="transform: rotateX(72deg) rotateY(-18deg);">
+                            <span class="absolute -top-1.5 left-1/2 -translate-x-1/2 text-[11px] drop-shadow-[0_0_6px_#00F0FF]">✈️</span>
+                        </div>
+                    </div>
                 </div>
 
                 {{-- CargoTrace Wordmark --}}
@@ -144,16 +132,16 @@
                     <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-none">
                         Cargo<span class="text-[#00C2FF]">Trace</span>
                     </h1>
+                    <div class="mt-1.5 inline-flex items-center gap-1.5 text-[10px] font-medium text-cyan-300/80">
+                        <i data-lucide="move-3d" class="w-3 h-3"></i>
+                        <span>{{ __('Geser logo 3D') }}</span>
+                    </div>
                 </div>
             </div>
 
             {{-- Subtitles & Business Theme --}}
             <div class="mt-3 sm:mt-4 space-y-2">
-                <!-- Business Case Badge -->
-                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/35 text-amber-300 text-xs font-semibold backdrop-blur-sm shadow-sm">
-                    <span class="text-sm">☕</span>
-                    <span>Santos Exporters S.A. &bull; {{ __('Pelabuhan Santos, Brasil') }}</span>
-                </div>
+                <!-- Business Case Badge removed per user request -->
 
                 <div>
                     <h2 class="text-lg sm:text-xl lg:text-2xl font-extrabold text-white tracking-tight leading-snug">
@@ -318,6 +306,50 @@
             }
             lucide.createIcons();
         }
+
+        // Interactive 3D Draggable CargoTrace Cube Logo
+        (function () {
+            const stage = document.getElementById('login-3d-logo-stage');
+            const cube  = document.getElementById('login-3d-cube');
+            if (!stage || !cube) return;
+
+            let rotX = -24, rotY = 36;
+            let velX = 0, velY = 0.35;
+            let dragging = false, lastX = 0, lastY = 0;
+
+            function render() {
+                if (!dragging) {
+                    rotY += velY;
+                    rotX += velX;
+                    velX *= 0.94;
+                    velY = velY * 0.96 + 0.35 * 0.04;
+                }
+                cube.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+                requestAnimationFrame(render);
+            }
+            requestAnimationFrame(render);
+
+            stage.addEventListener('pointerdown', (e) => {
+                dragging = true;
+                lastX = e.clientX;
+                lastY = e.clientY;
+                stage.setPointerCapture(e.pointerId);
+            });
+            stage.addEventListener('pointermove', (e) => {
+                if (!dragging) return;
+                const dx = e.clientX - lastX;
+                const dy = e.clientY - lastY;
+                rotY += dx * 0.75;
+                rotX -= dy * 0.75;
+                velY = dx * 0.2;
+                velX = -dy * 0.2;
+                lastX = e.clientX;
+                lastY = e.clientY;
+            });
+            const stopDrag = () => { dragging = false; };
+            stage.addEventListener('pointerup', stopDrag);
+            stage.addEventListener('pointercancel', stopDrag);
+        })();
     </script>
 </body>
 </html>

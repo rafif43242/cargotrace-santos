@@ -228,9 +228,85 @@
         html:not(.theme-clean) .alur-subtitle { color: #0070F3; }
         html:not(.theme-clean) .alur-body { color: #334155; }
         html:not(.theme-clean) .alur-badge { background: rgba(0, 112, 243, 0.12); color: #0070F3; border-color: rgba(0, 112, 243, 0.25); }
+
+        /* Splash Intro Animation */
+        @keyframes ctIntroFloat {
+            0% { transform: scale(0.7) rotateY(-25deg); opacity: 0; }
+            60% { transform: scale(1.06) rotateY(8deg); opacity: 1; }
+            100% { transform: scale(1) rotateY(0deg); opacity: 1; }
+        }
+        @keyframes ctIntroBar {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+        .ct-intro-logo { animation: ctIntroFloat 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        .ct-intro-bar { animation: ctIntroBar 1.35s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
     </style>
 </head>
 <body class="min-h-screen flex flex-col relative selection:bg-[#00C2FF] selection:text-[#060C1E]">
+
+    {{-- ========================================================================= --}}
+    {{-- SPLASH INTRO OVERLAY (Animasi Logo CargoTrace sebelum Landing Page)       --}}
+    {{-- ========================================================================= --}}
+    <div id="cargotrace-intro" onclick="dismissCargoIntro()"
+         class="fixed inset-0 z-[9999] bg-[#060C1E] flex flex-col items-center justify-center px-6 transition-all duration-500 cursor-pointer select-none">
+        <div class="relative flex flex-col items-center text-center ct-intro-logo">
+            <div class="relative w-24 h-24 sm:w-28 sm:h-28 mb-5 flex items-center justify-center">
+                <div class="absolute inset-0 rounded-full bg-cyan-500/20 blur-2xl animate-pulse"></div>
+                <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full drop-shadow-[0_0_28px_rgba(0,194,255,0.75)] relative z-10">
+                    <defs>
+                        <linearGradient id="introCubeTop" x1="60" y1="20" x2="60" y2="55" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#0284C7"/>
+                        </linearGradient>
+                        <linearGradient id="introCubeLeft" x1="25" y1="40" x2="60" y2="95" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#0369A1"/><stop offset="100%" stop-color="#075985"/>
+                        </linearGradient>
+                        <linearGradient id="introCubeRight" x1="60" y1="40" x2="95" y2="95" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#0284C7"/><stop offset="100%" stop-color="#0369A1"/>
+                        </linearGradient>
+                        <linearGradient id="introOrbitGlow" x1="10" y1="85" x2="110" y2="35" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#00F0FF" stop-opacity="0.95"/>
+                            <stop offset="70%" stop-color="#00A8E8" stop-opacity="0.95"/>
+                            <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+                        </linearGradient>
+                    </defs>
+                    <polygon points="60,24 88,40 60,56 32,40" fill="url(#introCubeTop)" stroke="#38BDF8" stroke-width="2.5" stroke-linejoin="round"/>
+                    <polygon points="32,40 60,56 60,88 32,72" fill="url(#introCubeLeft)" stroke="#0284C7" stroke-width="2.5" stroke-linejoin="round"/>
+                    <polygon points="60,56 88,40 88,72 60,88" fill="url(#introCubeRight)" stroke="#38BDF8" stroke-width="2.5" stroke-linejoin="round"/>
+                    <line x1="60" y1="56" x2="60" y2="88" stroke="#38BDF8" stroke-width="2"/>
+                    <path d="M 16,84 C 18,98 52,106 82,90 C 98,82 106,68 102,52 C 100,44 94,38 88,34" fill="none" stroke="url(#introOrbitGlow)" stroke-width="4.5" stroke-linecap="round"/>
+                    <g transform="translate(90, 48) rotate(-42)">
+                        <path d="M0,0 L12,-4 L10,0 L14,3 L10,3 L8,6 L6,6 L7,2 L2,2 Z" fill="#00F0FF" stroke="#FFFFFF" stroke-width="0.8"/>
+                    </g>
+                    <g transform="translate(100, 36) rotate(-42) scale(0.85)">
+                        <path d="M0,0 L12,-4 L10,0 L14,3 L10,3 L8,6 L6,6 L7,2 L2,2 Z" fill="#38BDF8" stroke="#FFFFFF" stroke-width="0.8"/>
+                    </g>
+                </svg>
+            </div>
+            <div class="font-outfit text-3xl sm:text-4xl font-extrabold tracking-tight text-white mb-1.5">
+                Cargo<span class="text-[#00C2FF]">Trace</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-400 tracking-wide mb-5">Global Shipment Visibility &amp; Tracking Platform</p>
+            <div class="w-44 h-1 rounded-full bg-slate-800 overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 ct-intro-bar"></div>
+            </div>
+        </div>
+    </div>
+    <script>
+        function dismissCargoIntro() {
+            const el = document.getElementById('cargotrace-intro');
+            if (!el || el.dataset.dismissed) return;
+            el.dataset.dismissed = '1';
+            el.style.opacity = '0';
+            el.style.transform = 'scale(1.03)';
+            el.style.pointerEvents = 'none';
+            setTimeout(() => { el.style.display = 'none'; }, 500);
+        }
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(dismissCargoIntro, 1450);
+        });
+        setTimeout(dismissCargoIntro, 2000);
+    </script>
 
     {{-- ========================================================================= --}}
     {{-- TOP NAVIGATION BAR (Floating Transparent - No Rectangle)                  --}}
