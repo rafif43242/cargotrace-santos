@@ -100,10 +100,8 @@
                          class="relative w-14 h-14 sm:w-16 sm:h-16"
                          style="transform-style: preserve-3d; transform: rotateX(-24deg) rotateY(36deg);">
                         {{-- Front --}}
-                        <div class="absolute inset-0 rounded-lg border-2 border-cyan-300/80 flex items-center justify-center shadow-[0_0_20px_rgba(0,194,255,0.35)]"
-                             style="transform: translateZ(30px); background: linear-gradient(135deg, #0284C7, #0369A1);">
-                            <div class="w-5 h-5 rounded border border-cyan-200/50 bg-cyan-400/15"></div>
-                        </div>
+                        <div class="absolute inset-0 rounded-lg border-2 border-cyan-300/85 shadow-[0_0_20px_rgba(0,194,255,0.35)]"
+                             style="transform: translateZ(30px); background: linear-gradient(135deg, #0284C7, #0369A1);"></div>
                         {{-- Back --}}
                         <div class="absolute inset-0 rounded-lg border-2 border-cyan-400/70"
                              style="transform: rotateY(180deg) translateZ(30px); background: linear-gradient(135deg, #0369A1, #075985);"></div>
@@ -119,10 +117,27 @@
                         {{-- Bottom --}}
                         <div class="absolute inset-0 rounded-lg border-2 border-cyan-600/80"
                              style="transform: rotateX(-90deg) translateZ(30px); background: linear-gradient(135deg, #075985, #0A1938);"></div>
-                        {{-- 3D Orbital Ring --}}
-                        <div class="absolute -inset-4 rounded-full border-[3px] border-cyan-300/80 pointer-events-none shadow-[0_0_16px_rgba(0,240,255,0.65)]"
-                             style="transform: rotateX(72deg) rotateY(-18deg);">
-                            <span class="absolute -top-1.5 left-1/2 -translate-x-1/2 text-[11px] drop-shadow-[0_0_6px_#00F0FF]">✈️</span>
+                        {{-- 3D Half-Swoosh Orbital Ring (Thick & Glowing) + Twin Jets --}}
+                        <div class="absolute -inset-6 pointer-events-none"
+                             style="transform: rotateX(68deg) rotateY(-16deg) translateZ(4px); transform-style: preserve-3d;">
+                            <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg"
+                                 class="w-full h-full drop-shadow-[0_0_12px_rgba(0,240,255,0.85)]">
+                                <defs>
+                                    <linearGradient id="login3dOrbit" x1="12" y1="88" x2="108" y2="28" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#00F0FF"/>
+                                        <stop offset="65%" stop-color="#00A8E8"/>
+                                        <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.15"/>
+                                    </linearGradient>
+                                </defs>
+                                <path d="M 14,76 A 48,48 0 0 0 102,42"
+                                      fill="none" stroke="url(#login3dOrbit)" stroke-width="8" stroke-linecap="round"/>
+                                <g transform="translate(96, 40) rotate(-38) scale(1.15)">
+                                    <path d="M0,0 L12,-4 L10,0 L14,3 L10,3 L8,6 L6,6 L7,2 L2,2 Z" fill="#00F0FF" stroke="#FFFFFF" stroke-width="0.8"/>
+                                </g>
+                                <g transform="translate(105, 26) rotate(-38) scale(0.9)">
+                                    <path d="M0,0 L12,-4 L10,0 L14,3 L10,3 L8,6 L6,6 L7,2 L2,2 Z" fill="#38BDF8" stroke="#FFFFFF" stroke-width="0.8"/>
+                                </g>
+                            </svg>
                         </div>
                     </div>
                 </div>
