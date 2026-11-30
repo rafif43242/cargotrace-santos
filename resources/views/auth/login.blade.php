@@ -123,14 +123,14 @@
                             <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg"
                                  class="w-full h-full drop-shadow-[0_0_12px_rgba(0,240,255,0.85)]">
                                 <defs>
-                                    <linearGradient id="login3dOrbit" x1="10" y1="88" x2="110" y2="28" gradientUnits="userSpaceOnUse">
+                                    <linearGradient id="login3dOrbit" x1="8" y1="88" x2="112" y2="28" gradientUnits="userSpaceOnUse">
                                         <stop offset="0%" stop-color="#00F0FF"/>
-                                        <stop offset="65%" stop-color="#00A8E8"/>
-                                        <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.15"/>
+                                        <stop offset="50%" stop-color="#00A8E8"/>
+                                        <stop offset="100%" stop-color="#38BDF8"/>
                                     </linearGradient>
                                 </defs>
-                                <path d="M 10,74 A 52,52 0 0 0 106,40"
-                                      fill="none" stroke="url(#login3dOrbit)" stroke-width="4.5" stroke-linecap="round"/>
+                                <circle cx="60" cy="60" r="52"
+                                        fill="none" stroke="url(#login3dOrbit)" stroke-width="4.5"/>
                                 <g transform="translate(99, 38) rotate(-38) scale(1.15)">
                                     <path d="M0,0 L12,-4 L10,0 L14,3 L10,3 L8,6 L6,6 L7,2 L2,2 Z" fill="#00F0FF" stroke="#FFFFFF" stroke-width="0.8"/>
                                 </g>
