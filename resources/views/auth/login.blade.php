@@ -130,7 +130,7 @@
                                     </linearGradient>
                                 </defs>
                                 <path d="M 10,74 A 52,52 0 0 0 106,40"
-                                      fill="none" stroke="url(#login3dOrbit)" stroke-width="8" stroke-linecap="round"/>
+                                      fill="none" stroke="url(#login3dOrbit)" stroke-width="4.5" stroke-linecap="round"/>
                                 <g transform="translate(99, 38) rotate(-38) scale(1.15)">
                                     <path d="M0,0 L12,-4 L10,0 L14,3 L10,3 L8,6 L6,6 L7,2 L2,2 Z" fill="#00F0FF" stroke="#FFFFFF" stroke-width="0.8"/>
                                 </g>
