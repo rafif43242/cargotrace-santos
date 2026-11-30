@@ -132,10 +132,6 @@
                     <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-none">
                         Cargo<span class="text-[#00C2FF]">Trace</span>
                     </h1>
-                    <div class="mt-1.5 inline-flex items-center gap-1.5 text-[10px] font-medium text-cyan-300/80">
-                        <i data-lucide="move-3d" class="w-3 h-3"></i>
-                        <span>{{ __('Geser logo 3D') }}</span>
-                    </div>
                 </div>
             </div>
 
